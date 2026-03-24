@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: resources-service
+  namespace: microservices-intro
+spec:
+  selector:
+    app: resources-service
+  ports:
+    - protocol: TCP
+      port: 8091        # the port your service will expose inside the cluster
+      targetPort: 8080  # the containerPort from your Deployment
+  type: ClusterIP

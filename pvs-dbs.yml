@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: songs-db-pv
+  namespace: microservices-intro
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: hostpath
+  hostPath:
+    path: /mnt/data/songs
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: resources-db-pv
+  namespace: microservices-intro
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: hostpath
+  hostPath:
+    path: /mnt/data/resources
